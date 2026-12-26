@@ -1,0 +1,26 @@
+// The four measures on vFactAllocation, as text so they can be read without Power BI
+
+Total Proceeds = SUM ( 'vFactAllocation'[AllocatedProceeds] )
+
+Total Costs = SUM ( 'vFactAllocation'[AllocatedCosts] )
+
+Total Profit = SUM ( 'vFactAllocation'[AllocatedProfit] )
+
+Cumulative Profit =
+VAR CurrentDate =
+    MAX ( 'Calendar'[Date] )
+RETURN
+    CALCULATE (
+        [Total Profit],
+        FILTER (
+            ALL ( 'Calendar' ),
+            'Calendar'[Date] <= CurrentDate
+        )
+    )
+
+// Calculated table
+Calendar =
+CALENDAR (
+    MIN ( 'vFactAllocation'[TransactionDate] ),
+    MAX ( 'vFactAllocation'[TransactionDate] )
+)

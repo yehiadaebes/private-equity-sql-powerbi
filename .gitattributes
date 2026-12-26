@@ -1,0 +1,4 @@
+*.sql text eol=crlf
+*.pbix binary
+*.xlsx binary
+*.docx binary

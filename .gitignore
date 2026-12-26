@@ -1,0 +1,9 @@
+# Office and Power BI temporary files
+~$*
+*.tmp
+.pbi/
+localSettings.json
+
+# Secrets and system files
+.env
+.DS_Store
